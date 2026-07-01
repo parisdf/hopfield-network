@@ -3,20 +3,25 @@ import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation
 
 from hopfield import HopfieldNetwork
-from patterns import H, HBAR, add_noise
+from patterns import random_pattern, add_noise, H, HBAR
 
-patterns = [H, HBAR]
 
-N = len(HBAR)
 
+N = len(random_pattern())
+
+P = 100
+
+patterns = [H, HBAR] + [random_pattern(N) for _ in range(P)]
 T = 0.0
+T = [0, 0.5, 1.0, 2.0, 5.0]
 noise = 0.25
 epochs = 30
 
 net = HopfieldNetwork(N)
 net.train(patterns)
+target = HBAR # Selecciona el primer patrón como objetivo
 
-target = HBAR
+"target = patterns[0]"  # Selecciona el primer patrón como objetivo
 noisy = add_noise(target, noise)
 
 history, energies, overlaps = net.run_animation(
